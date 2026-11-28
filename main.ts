@@ -6,8 +6,9 @@
 // and screenshots/ into /output, and writes /output/dossier.json last with the vendored
 // make.fun library, so the scorer can rebuild it from the same files and compare bytes.
 //
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input data/snapshot.json
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output, and
+// --input points at a copy of the sealed snapshot (the kit's input/; see data/NOTES.md):
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

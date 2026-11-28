@@ -9,14 +9,16 @@ every protocol in the sealed DefiLlama snapshot whose token does not exist yet, 
 that token would be worth if it launched against the sealed record — with the launch itself
 weighed separately, a farm plan for every row, and the model's own accuracy printed on the page.
 
-Run it:
+Run it (the grader mounts the sealed snapshot at `/input`; locally, point
+`--input` at the kit's copy, or any copy whose sha256 matches `data/NOTES.md`):
 
 ```
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input data/snapshot.json
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
 ```
 
-`data/snapshot.json` is byte-for-byte the kit's sealed input (sha256
-`42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393`, as of 2026-11-14).
+The snapshot is the kit's sealed input (sha256
+`42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393`, as of 2026-11-14);
+it is not carried in this repository — `data/NOTES.md` records its provenance.
 The program writes `board.json`, `data.js`, the dashboard and the dossier to the output
 directory, deterministically: same snapshot in, same bytes out.
 
@@ -97,5 +99,6 @@ multiples were learned from.
 - `dashboard/` — the static page (board, filters, detail view, methodology); no network.
 - `screenshots/` — the board, a detail view (Steakhouse Financial), a filtered view
   (Risk Curators by EV), rendered from the real page in a headless browser.
-- `data/snapshot.json` — the sealed input, for reproduction.
+- `data/NOTES.md` — the sealed input's provenance (sha256, source, fetch time); the
+  snapshot itself is the kit's, mounted at `/input` when graded.
 - `vendor/makefun-board.ts` — the kit's dossier library.
